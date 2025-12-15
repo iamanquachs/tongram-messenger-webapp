@@ -552,6 +552,37 @@ function MiddleColumn({
               getLoadingPinnedId={getLoadingPinnedId}
               onFocusPinnedMessage={handleFocusPinnedMessage}
             />
+            <div className="language-selector">
+              <div className="lang-box">
+                <label for="source-lang">Từ ngôn ngữ:</label>
+                <select id="source-lang">
+                  <option value="auto">Tự động phát hiện</option>
+                  <option value="vi">Tiếng Việt</option>
+                  <option value="en" selected>Tiếng Anh</option>
+                  <option value="zh">Tiếng Trung</option>
+                  <option value="ja">Tiếng Nhật</option>
+                  <option value="ko">Tiếng Hàn</option>
+                  <option value="fr">Tiếng Pháp</option>
+                  <option value="de">Tiếng Đức</option>
+                  <option value="es">Tiếng Tây Ban Nha</option>
+                </select>
+              </div>
+              <button className="swap-btn">⇄</button>
+              <div className="lang-box">
+                <label for="target-lang">Sang ngôn ngữ:</label>
+                <select id="target-lang">
+                  <option value="vi" selected>Tiếng Việt</option>
+                  <option value="en">Tiếng Anh</option>
+                  <option value="zh">Tiếng Trung</option>
+                  <option value="ja">Tiếng Nhật</option>
+                  <option value="ko">Tiếng Hàn</option>
+                  <option value="fr">Tiếng Pháp</option>
+                  <option value="de">Tiếng Đức</option>
+                  <option value="es">Tiếng Tây Ban Nha</option>
+                </select>
+              </div>
+            </div>
+
             <Transition
               name={resolveTransitionName(
                 'slide',

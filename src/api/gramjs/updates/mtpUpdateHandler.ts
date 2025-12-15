@@ -89,10 +89,12 @@ import { scheduleMutedChatUpdate, scheduleMutedTopicUpdate } from '../scheduleUn
 import { sendApiUpdate } from './apiUpdateEmitter';
 import { processMessageAndUpdateThreadInfo } from './entityProcessor';
 
+import { translateMessageText } from '../../../components/common/hooks/useTranslate';
+
 import LocalUpdatePremiumFloodWait from './UpdatePremiumFloodWait';
 import { LocalUpdateChannelPts, LocalUpdatePts } from './UpdatePts';
 
-export function updater(update: Update) {
+export async function updater(update: Update) {
   if (update instanceof UpdateServerTimeOffset) {
     setServerTimeOffset(update.timeOffset);
 
@@ -175,6 +177,16 @@ export function updater(update: Update) {
         isFromNew: true,
       });
     } else {
+      if (!message || !message.content.text) {
+        return message;
+      }
+      // Translate the message text
+      const originalText = message.content.text.text;
+      const translation = await translateMessageText(originalText);
+      // Update the localMessage content with translated text if translation was successful
+      if (translation && translation !== originalText) {
+        message.content.text.text = translation;
+      }
       sendApiUpdate({
         '@type': 'updateMessage',
         id: message.id,
